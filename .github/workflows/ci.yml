@@ -26,8 +26,9 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '10.0.x'
-      - run: dotnet restore SkyCD.Resource.Icons.Lobe.csproj
-      - run: dotnet format SkyCD.Resource.Icons.Lobe.csproj --verify-no-changes --no-restore
+      - run: dotnet restore SkyCD.Resource.Icons.LlmBackends.csproj --locked-mode
+      - run: dotnet format SkyCD.Resource.Icons.LlmBackends.csproj --verify-no-changes --no-restore
+      - run: dotnet format tools/IconBuild/IconBuild.csproj --verify-no-changes --no-restore
       - name: Build, pack and verify
         shell: pwsh
         run: |
@@ -41,9 +42,8 @@ jobs:
             $version = $Matches[1]
             git merge-base --is-ancestor HEAD refs/remotes/origin/main
           }
-          dotnet pack SkyCD.Resource.Icons.Lobe.csproj -c Release --no-restore "-p:PackageVersion=$version" -o artifacts
-          dotnet restore tests/PackageVerification --source "${{ github.workspace }}/artifacts" "-p:LobeIconsPackageVersion=$version"
-          dotnet run --project tests/PackageVerification -c Release --no-restore "-p:LobeIconsPackageVersion=$version" -- upstream/lobe-icons/packages
+          dotnet pack SkyCD.Resource.Icons.LlmBackends.csproj -c Release --no-restore "-p:PackageVersion=$version" -o artifacts
+          dotnet run --project tools/IconBuild -c Release --no-build -- verify "artifacts/SkyCD.Resource.Icons.LlmBackends.$version.nupkg"
       - uses: actions/upload-artifact@v6
         if: runner.os == 'Linux'
         with:
@@ -88,5 +88,5 @@ jobs:
             flags=()
             if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
             gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes "${flags[@]}" \
-              --notes '[Install from SkyCD GitHub Packages](https://github.com/orgs/SkyCD/packages/nuget/package/SkyCD.Resource.Icons.Lobe).'
+              --notes '[Install from SkyCD GitHub Packages](https://github.com/orgs/SkyCD/packages/nuget/package/SkyCD.Resource.Icons.LlmBackends).'
           fi

@@ -1,3 +1,15 @@
-[submodule "upstream/lobe-icons"]
-	path = upstream/lobe-icons
-	url = https://github.com/lobehub/lobe-icons.git
+[submodule "upstream/colibri"]
+	path = upstream/colibri
+	url = https://github.com/JustVugg/colibri.git
+[submodule "upstream/jan"]
+	path = upstream/jan
+	url = https://github.com/janhq/jan.git
+[submodule "upstream/ollama"]
+	path = upstream/ollama
+	url = https://github.com/ollama/ollama.git
+[submodule "upstream/llamacpp"]
+	path = upstream/llamacpp
+	url = https://github.com/ggml-org/llama.cpp.git
+[submodule "upstream/vllm"]
+	path = upstream/vllm
+	url = https://github.com/vllm-project/vllm.git
