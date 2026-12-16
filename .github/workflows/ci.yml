@@ -16,8 +16,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-15]
     steps:
+      - name: Require macOS ARM64
+        if: runner.os == 'macOS'
+        shell: bash
+        run: test "$(uname -m)" = arm64
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
@@ -68,7 +72,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      packages: write
+      id-token: write
     steps:
       - uses: actions/setup-dotnet@v5
         with:
@@ -76,10 +80,14 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           name: nuget-package
-      - name: Publish to GitHub Packages
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1
+        id: nuget
+        with:
+          user: MekDrop
+      - name: Publish to NuGet.org
         env:
-          NUGET_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: dotnet nuget push '*.nupkg' --api-key "$NUGET_AUTH_TOKEN" --source https://nuget.pkg.github.com/SkyCD/index.json --skip-duplicate
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push '*.nupkg' --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
       - name: Publish GitHub release notes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -88,5 +96,5 @@ jobs:
             flags=()
             if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
             gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes "${flags[@]}" \
-              --notes '[Install from SkyCD GitHub Packages](https://github.com/orgs/SkyCD/packages/nuget/package/SkyCD.Resource.Icons.LlmBackends).'
+              --notes '[Install from NuGet.org](https://www.nuget.org/packages/SkyCD.Resource.Icons.LlmBackends).'
           fi
