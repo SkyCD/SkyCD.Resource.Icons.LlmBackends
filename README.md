@@ -25,7 +25,7 @@ under `licenses/<id>/`.
 ### From NuGet.org
 
 ```sh
-dotnet add package SkyCD.Resource.Icons.LlmBackends --version 0.2.2
+dotnet add package SkyCD.Resource.Icons.LlmBackends --version 0.2.3
 ```
 
 ### From source
