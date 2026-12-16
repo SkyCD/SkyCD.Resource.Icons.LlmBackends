@@ -9,6 +9,7 @@
     <DefaultItemExcludes>$(DefaultItemExcludes);upstream/**;tools/**</DefaultItemExcludes>
     <Authors>SkyCD contributors</Authors>
     <Description>Multi-resolution icons for identifying local LLM backends.</Description>
+    <PackageTags>icons;llm;ai;backends;ollama;llamacpp;vllm;jan</PackageTags>
     <RepositoryUrl>https://github.com/SkyCD/SkyCD.Resource.Icons.LlmBackends</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT AND Apache-2.0</PackageLicenseExpression>
