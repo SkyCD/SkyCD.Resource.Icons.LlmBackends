@@ -22,19 +22,11 @@ under `licenses/<id>/`.
 
 ## Installation
 
-### From the SkyCD NuGet feed
+### From NuGet.org
 
-Published versions are in GitHub Packages at `https://nuget.pkg.github.com/SkyCD/index.json`, which needs
-package-read credentials even for public packages: a classic PAT with `read:packages`, or `GITHUB_TOKEN`
-with `packages: read` in a workflow.
-
-```powershell
-dotnet nuget add source https://nuget.pkg.github.com/SkyCD/index.json --name skycd
-dotnet add package SkyCD.Resource.Icons.LlmBackends --version 0.2.0
+```sh
+dotnet add package SkyCD.Resource.Icons.LlmBackends --version 0.2.2
 ```
-
-Map the exact package ID to the `skycd` source with NuGet source mapping. The later `v0.2.1` tag packaged
-the separate `SkyCD.Resource.Icons.Lobe` project, so `0.2.0` is the newest package under this ID.
 
 ### From source
 
@@ -101,13 +93,13 @@ opens the nupkg, fails on a `<dependency>` in the nuspec or an asset under `lib/
 reports seven entries and that every listed size decodes to a square PNG of that exact size, and requires a
 missing resource to return `null`.
 
-Jobs run on `ubuntu-latest`, `windows-latest`, and `macos-latest` with `fail-fast: false`, and a `Required
+Jobs run on `ubuntu-latest`, `windows-latest`, and `macos-15` (ARM64) with `fail-fast: false`, and a `Required
 checks` job fails unless every platform passed; `actions/setup-dotnet@v5` installs the .NET SDK version the
 workflow pins, because there is no `global.json`. Both project files set `Nullable` and `RestorePackagesWithLockFile`,
 commit a `packages.lock.json`, and the tool sets `IsPackable=false`, while the library marks its `ProjectReference`
 `ReferenceOutputAssembly="false"` with `PrivateAssets="all"`, which keeps `SkiaSharp` 3.119.4 out of the package. Pull
 requests and `main` pushes pack `0.0.0-ci`; a tag such as `v0.2.0` that is an ancestor of `origin/main` publishes the
-nupkg with `--skip-duplicate` and creates the matching release.
+nupkg to NuGet.org using Trusted Publishing and creates the matching GitHub release.
 
 ## Contributing
 
