@@ -109,7 +109,7 @@ nupkg to NuGet.org using Trusted Publishing and creates the matching GitHub rele
 - Changing artwork means moving the `upstream/<id>` gitlink, then the ids, source paths, and sizes in `tools/IconBuild/Program.cs`, the row in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), the `licenses/` items in the csproj, and the preview URLs above, all of which embed the pinned commit.
 - New NuGet dependencies must pass the SkyCD license gate, which rejects GPL, LGPL, AGPL, SSPL-1.0, and CC-BY-NC: `https://github.com/SkyCD/SkyCD/blob/main/docs/legal/dependency-policy.md`.
 
-The library code is [MIT](LICENSE), and the package expression `MIT AND Apache-2.0` also covers the artwork below.
+The package expression `MIT AND Apache-2.0` also covers the artwork below.
 
 ## Third-party licenses
 
