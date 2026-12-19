@@ -107,7 +107,6 @@ nupkg to NuGet.org using Trusted Publishing and creates the matching GitHub rele
 - Open an issue first when none covers your change, then branch from `main` as `<issue>-<short-slug>`. Commit messages begin with the issue number, e.g. `[12] Fix relative UNC path handling`.
 - PRs target `main`, start with `Fixes #<issue-number>: <issue title>`, and list the commands you ran from `## Testing & Quality`; run both `dotnet format` checks shown above before committing.
 - Changing artwork means moving the `upstream/<id>` gitlink, then the ids, source paths, and sizes in `tools/IconBuild/Program.cs`, the row in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), the `licenses/` items in the csproj, and the preview URLs above, all of which embed the pinned commit.
-- New NuGet dependencies must pass the SkyCD license gate, which rejects GPL, LGPL, AGPL, SSPL-1.0, and CC-BY-NC: `https://github.com/SkyCD/SkyCD/blob/main/docs/legal/dependency-policy.md`.
 
 The package expression `MIT AND Apache-2.0` also covers the artwork below.
 
