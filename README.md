@@ -7,8 +7,8 @@
 # SkyCD.Resource.Icons.LlmBackends
 
 This library hands a program the logo of a model runner installed on the user's own computer, so a list of backends
-can show each project's own mark instead of a generic placeholder. `BackendIcons.OpenIcon` returns the packaged
-multi-size ICO for a backend id and `BackendIcons.OpenPng` one PNG frame at an exact size, each as a stream. The
+can show each project's own mark instead of a generic placeholder. BackendIcons.OpenIcon returns the packaged
+multi-size ICO for a backend id and BackendIcons.OpenPng one PNG frame at an exact size, each as a stream. The
 artwork is compiled into the assembly, taken once from each product's own repository at a fixed revision, so nothing
 is fetched while a program runs and the icons work offline.
 
@@ -17,8 +17,8 @@ is fetched while a program runs and the icons work offline.
 The logos are compiled into one managed DLL, taken once from each project's own repository at a pinned submodule
 revision, so a program shows a real backend icon offline and never picks an OS-specific package. Nothing is installed
 alongside it: the library declares no NuGet dependencies, and [SkiaSharp](https://github.com/mono/SkiaSharp), which
-builds the ICO frames, stays in `tools/IconBuild` and never reaches the package. Each upstream license file is packed
-under `licenses/<id>/`.
+builds the ICO frames, stays in tools/IconBuild and never reaches the package. Each upstream license file is packed
+under licenses/\<id\>/.
 
 ## Installation
 
@@ -31,7 +31,7 @@ dotnet add package SkyCD.Resource.Icons.LlmBackends --version 0.2.4
 ### From source
 
 You need the current .NET SDK and the submodules, because the icon generator reads the source images during
-the build and reports `Cannot decode '<path>'. Initialize the upstream Git submodules.` without them.
+the build and reports Cannot decode '\<path\>'. Initialize the upstream Git submodules. without them.
 
 ```sh
 git clone https://github.com/SkyCD/SkyCD.Resource.Icons.LlmBackends.git
@@ -41,7 +41,7 @@ dotnet restore SkyCD.Resource.Icons.LlmBackends.csproj --locked-mode
 dotnet pack SkyCD.Resource.Icons.LlmBackends.csproj -c Release --no-restore -p:PackageVersion=0.2.4 -o artifacts
 ```
 
-Then add `artifacts` as a local NuGet feed.
+Then add artifacts as a local NuGet feed.
 
 ## Usage
 
@@ -55,11 +55,11 @@ using Stream? logo = BackendIcons.OpenPng("ollama", 16);   // one PNG frame at 1
 using Stream? none = BackendIcons.OpenPng("ollama", 17);   // null: no 17 px frame exists
 ```
 
-`OpenIcon` returns the whole multi-resolution ICO for a toolkit that picks its own size, and `OpenPng` one
-PNG frame at an exact size. Both return `null` rather than throwing for an unknown id, a size below 1 or
-above 256, or a size the ICO lacks, such as 17. The five ids compiled into the package are `colibri`, `jan`,
-`ollama`, `llamacpp`, and `vllm`, each with frames at 16, 24, 32, 48, 64, 128, and 256 px, where 256 is the
-zero dimension byte. `OpenPng` closes the ICO stream and returns read-only memory; callers dispose each stream.
+OpenIcon returns the whole multi-resolution ICO for a toolkit that picks its own size, and OpenPng one
+PNG frame at an exact size. Both return null rather than throwing for an unknown id, a size below 1 or
+above 256, or a size the ICO lacks, such as 17. The five ids compiled into the package are colibri, jan,
+ollama, llamacpp, and vllm, each with frames at 16, 24, 32, 48, 64, 128, and 256 px, where 256 is the
+zero dimension byte. OpenPng closes the ICO stream and returns read-only memory; callers dispose each stream.
 
 ### Backend icon previews
 
@@ -74,7 +74,7 @@ zero dimension byte. `OpenPng` closes the ICO stream and returns read-only memor
 ## Testing & Quality
 
 There is no test project; the packaged artwork is verified instead. The "Build and publish" workflow
-(`.github/workflows/ci.yml`) runs, in order:
+(.github/workflows/ci.yml) runs, in order:
 
 ```sh
 git submodule update --init --depth 1
@@ -85,43 +85,43 @@ dotnet pack SkyCD.Resource.Icons.LlmBackends.csproj -c Release --no-restore -p:P
 dotnet run --project tools/IconBuild -c Release --no-build -- verify artifacts/SkyCD.Resource.Icons.LlmBackends.0.2.4.nupkg
 ```
 
-The same tool has a `generate` half, called by the `GenerateBackendIcons` target: it decodes the five image paths
-in `tools/IconBuild/Program.cs` from the submodule checkout, resizes each proportionally, centers it on a
-transparent square canvas, and writes one ICO per backend to embed. Its `verify` half is the artwork gate: it
-opens the nupkg, fails on a `<dependency>` in the nuspec or an asset under `lib/` or `runtimes/` besides
-`lib/netstandard2.0/SkyCD.Resource.Icons.LlmBackends.dll`, loads the assembly by reflection, confirms each ICO
+The same tool has a generate half, called by the GenerateBackendIcons target: it decodes the five image paths
+in tools/IconBuild/Program.cs from the submodule checkout, resizes each proportionally, centers it on a
+transparent square canvas, and writes one ICO per backend to embed. Its verify half is the artwork gate: it
+opens the nupkg, fails on a \<dependency\> in the nuspec or an asset under lib/ or runtimes/ besides
+lib/netstandard2.0/SkyCD.Resource.Icons.LlmBackends.dll, loads the assembly by reflection, confirms each ICO
 reports seven entries and that every listed size decodes to a square PNG of that exact size, and requires a
-missing resource to return `null`.
+missing resource to return null.
 
-Jobs run on `ubuntu-latest`, `windows-latest`, and `macos-15` (ARM64) with `fail-fast: false`, and a `Required
-checks` job fails unless every platform passed; `actions/setup-dotnet@v5` installs the .NET SDK version the
-workflow pins, because there is no `global.json`. Both project files set `Nullable` and `RestorePackagesWithLockFile`,
-commit a `packages.lock.json`, and the tool sets `IsPackable=false`, while the library marks its `ProjectReference`
-`ReferenceOutputAssembly="false"` with `PrivateAssets="all"`, which keeps `SkiaSharp` 3.119.4 out of the package. Pull
-requests and `main` pushes pack `0.0.0-ci`; a tag such as `v0.2.0` that is an ancestor of `origin/main` publishes the
+Jobs run on ubuntu-latest, windows-latest, and macos-15 (ARM64) with fail-fast: false, and a Required
+checks job fails unless every platform passed; actions/setup-dotnet@v5 installs the .NET SDK version the
+workflow pins, because there is no global.json. Both project files set Nullable and RestorePackagesWithLockFile,
+commit a packages.lock.json, and the tool sets IsPackable=false, while the library marks its ProjectReference
+ReferenceOutputAssembly="false" with PrivateAssets="all", which keeps SkiaSharp 3.119.4 out of the package. Pull
+requests and main pushes pack 0.0.0-ci; a tag such as v0.2.0 that is an ancestor of origin/main publishes the
 nupkg to NuGet.org using Trusted Publishing and creates the matching GitHub release.
 
 ## Contributing
 
-- Report a bug at `https://github.com/SkyCD/SkyCD.Resource.Icons.LlmBackends/issues/new` with the package version, your OS, and a minimal reproduction; for symptoms inside the host application, use `SkyCD/SkyCD`.
-- Open an issue first when none covers your change, then branch from `main` as `<issue>-<short-slug>`. Commit messages begin with the issue number, e.g. `[12] Fix relative UNC path handling`.
-- PRs target `main`, start with `Fixes #<issue-number>: <issue title>`, and list the commands you ran from `## Testing & Quality`; run both `dotnet format` checks shown above before committing.
-- Changing artwork means moving the `upstream/<id>` gitlink, then the ids, source paths, and sizes in `tools/IconBuild/Program.cs`, the row in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), the `licenses/` items in the csproj, and the preview URLs above, all of which embed the pinned commit.
+- Report a bug at https://github.com/SkyCD/SkyCD.Resource.Icons.LlmBackends/issues/new with the package version, your OS, and a minimal reproduction; for symptoms inside the host application, use SkyCD/SkyCD.
+- Open an issue first when none covers your change, then branch from main as \<issue\>-\<short-slug\>. Commit messages begin with the issue number, e.g. \[12\] Fix relative UNC path handling.
+- PRs target main, start with Fixes \#\<issue-number\>: \<issue title\>, and list the commands you ran from \#\# Testing \& Quality; run both dotnet format checks shown above before committing.
+- Changing artwork means moving the upstream/\<id\> gitlink, then the ids, source paths, and sizes in tools/IconBuild/Program.cs, the row in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md), the licenses/ items in the csproj, and the preview URLs above, all of which embed the pinned commit.
 
-The package expression `MIT AND Apache-2.0` also covers the artwork below.
+The package expression MIT AND Apache-2.0 also covers the artwork below.
 
 ## Third-party licenses
 
 | Component | Role here | License | Upstream |
 | --- | --- | --- | --- |
-| [Colibrì](https://github.com/JustVugg/colibri) | the `colibri` icon artwork | Apache-2.0 with a `NOTICE` file | JustVugg/colibri |
-| [Jan](https://github.com/janhq/jan) | the `jan` icon artwork | Apache-2.0, attribution requested | janhq/jan |
-| [Ollama](https://github.com/ollama/ollama) | the `ollama` icon artwork | MIT | ollama/ollama |
-| [llama.cpp](https://github.com/ggml-org/llama.cpp) | the `llamacpp` icon artwork | MIT | ggml-org/llama.cpp |
-| [vLLM](https://github.com/vllm-project/vllm) | the `vllm` icon artwork | Apache-2.0, media kit guidelines | vllm-project/vllm |
-| [SkiaSharp](https://github.com/mono/SkiaSharp) | icon generation in the build tool, with `SkiaSharp.NativeAssets.Linux.NoDependencies`; never packaged | MIT | mono/SkiaSharp |
+| [Colibrì](https://github.com/JustVugg/colibri) | the colibri icon artwork | Apache-2.0 with a NOTICE file | JustVugg/colibri |
+| [Jan](https://github.com/janhq/jan) | the jan icon artwork | Apache-2.0, attribution requested | janhq/jan |
+| [Ollama](https://github.com/ollama/ollama) | the ollama icon artwork | MIT | ollama/ollama |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | the llamacpp icon artwork | MIT | ggml-org/llama.cpp |
+| [vLLM](https://github.com/vllm-project/vllm) | the vllm icon artwork | Apache-2.0, media kit guidelines | vllm-project/vllm |
+| [SkiaSharp](https://github.com/mono/SkiaSharp) | icon generation in the build tool, with SkiaSharp.NativeAssets.Linux.NoDependencies; never packaged | MIT | mono/SkiaSharp |
 
-The license column is the text of each `LICENSE` at the pinned gitlink under `upstream/`, read at those commits; the
-build packs each one, plus the Colibrì `NOTICE`, under `licenses/<id>/` in the nupkg, and
+The license column is the text of each LICENSE at the pinned gitlink under upstream/, read at those commits; the
+build packs each one, plus the Colibrì NOTICE, under licenses/\<id\>/ in the nupkg, and
 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) names the source file and commit behind every icon. The product
 marks remain the property of their owners, so an icon identifies a backend rather than implying endorsement.
