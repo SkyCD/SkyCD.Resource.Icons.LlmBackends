@@ -25,7 +25,7 @@ under licenses/\<id\>/.
 ### From NuGet.org
 
 ```sh
-dotnet add package SkyCD.Resource.Icons.LlmBackends --version 0.2.4
+dotnet add package SkyCD.Resource.Icons.LlmBackends --version 0.3.0
 ```
 
 ### From source
@@ -38,7 +38,7 @@ git clone https://github.com/SkyCD/SkyCD.Resource.Icons.LlmBackends.git
 cd SkyCD.Resource.Icons.LlmBackends
 git submodule update --init --depth 1
 dotnet restore SkyCD.Resource.Icons.LlmBackends.csproj --locked-mode
-dotnet pack SkyCD.Resource.Icons.LlmBackends.csproj -c Release --no-restore -p:PackageVersion=0.2.4 -o artifacts
+dotnet pack SkyCD.Resource.Icons.LlmBackends.csproj -c Release --no-restore -p:PackageVersion=0.3.0 -o artifacts
 ```
 
 Then add artifacts as a local NuGet feed.
@@ -81,8 +81,8 @@ git submodule update --init --depth 1
 dotnet restore SkyCD.Resource.Icons.LlmBackends.csproj --locked-mode
 dotnet format SkyCD.Resource.Icons.LlmBackends.csproj --verify-no-changes --no-restore
 dotnet format tools/IconBuild/IconBuild.csproj --verify-no-changes --no-restore
-dotnet pack SkyCD.Resource.Icons.LlmBackends.csproj -c Release --no-restore -p:PackageVersion=0.2.4 -o artifacts
-dotnet run --project tools/IconBuild -c Release --no-build -- verify artifacts/SkyCD.Resource.Icons.LlmBackends.0.2.4.nupkg
+dotnet pack SkyCD.Resource.Icons.LlmBackends.csproj -c Release --no-restore -p:PackageVersion=0.3.0 -o artifacts
+dotnet run --project tools/IconBuild -c Release --no-build -- verify artifacts/SkyCD.Resource.Icons.LlmBackends.0.3.0.nupkg
 ```
 
 The same tool has a generate half, called by the GenerateBackendIcons target: it decodes the five image paths
